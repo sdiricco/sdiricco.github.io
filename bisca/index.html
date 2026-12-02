@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bisca — friendly yearly bets among friends</title>
+<meta name="description" content="Bisca is a mobile-first web app for the yearly bets a group of friends makes on the year ahead: events, picks, results, leaderboard and history. No money involved.">
+<meta property="og:title" content="Bisca">
+<meta property="og:description" content="Friendly yearly bets among friends: events, picks, results and a leaderboard. No money involved.">
+<meta property="og:image" content="https://sdiricco.github.io/bisca/assets/home-light.png">
+<link rel="icon" href="assets/icon.png">
+<style>
+  :root {
+    --bg: #f4f0e7; --card: #ffffff; --text: #17251c; --muted: #5d6860; --line: rgba(23,37,28,.12);
+    --accent: #17251c; --accent-text: #ffffff; --soft: rgba(23,37,28,.05); --code: rgba(23,37,28,.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0e1411; --card: #1a221d; --text: #eef2ee; --muted: #9aa69e; --line: rgba(255,255,255,.12);
+            --accent: #eef2ee; --accent-text: #0e1411; --soft: rgba(255,255,255,.06); --code: rgba(255,255,255,.08); }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Ubuntu, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; text-decoration: none; letter-spacing: -.01em; }
+  .brand img { width: 28px; height: 28px; border-radius: 7px; }
+  nav a { text-decoration: none; color: var(--muted); margin-left: 22px; font-size: 15px; }
+  nav a:hover { color: var(--text); }
+  @media (max-width: 560px) { nav a:not(.keep) { display: none; } }
+  .hero { padding: 56px 0 28px; text-align: center; }
+  .hero h1 { font-size: clamp(34px, 6vw, 56px); line-height: 1.08; letter-spacing: -.025em; margin: 0 0 18px; font-weight: 700; }
+  .hero p.lead { font-size: clamp(17px, 2.2vw, 21px); color: var(--muted); max-width: 640px; margin: 0 auto 30px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 10px; font-weight: 600; text-decoration: none;
+         border: 1px solid var(--line); background: var(--card); color: var(--text); font-size: 15px; }
+  .btn.primary { background: var(--accent); color: var(--accent-text); border-color: transparent; }
+  .btn:hover { filter: brightness(.97); }
+  .sub { font-size: 13px; color: var(--muted); margin-top: 12px; }
+  .phones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; max-width: 860px; margin: 44px auto 0; align-items: start; }
+  .phone { border-radius: 22px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 30px 70px rgba(0,0,0,.16); background: var(--card); }
+  .phone img { display: block; width: 100%; height: auto; }
+  .phones .phone:nth-child(2) { transform: translateY(-18px); }
+  .phones figcaption { margin-top: 12px; font-size: 14px; color: var(--muted); }
+  .phones figure { margin: 0; }
+  @media (max-width: 760px) {
+    .phones { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px; margin-left: -24px; margin-right: -24px; padding: 8px 24px 24px; }
+    .phones figure { flex: 0 0 72%; scroll-snap-align: center; }
+    .phones .phone:nth-child(2) { transform: none; }
+  }
+  section { padding: 64px 0 0; }
+  h2 { font-size: 26px; letter-spacing: -.02em; margin: 0 0 8px; }
+  .kicker { color: var(--muted); margin: 0 0 28px; font-size: 17px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; }
+  .card h3 { margin: 0 0 6px; font-size: 16px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; counter-reset: step; }
+  @media (max-width: 760px) { .steps { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 420px) { .steps { grid-template-columns: 1fr; } }
+  .steps .card h3::before { counter-increment: step; content: counter(step); display: inline-grid; place-items: center; width: 24px; height: 24px; margin-right: 8px;
+    border-radius: 50%; background: var(--accent); color: var(--accent-text); font-size: 13px; vertical-align: 1px; }
+  .stack { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .stack li { background: var(--code); border-radius: 999px; padding: 6px 12px; font-size: 14px; }
+  .honest { border-left: 3px solid var(--line); padding-left: 18px; color: var(--muted); }
+  .honest li { margin: 6px 0; }
+  .honest strong { color: var(--text); }
+  footer { margin-top: 72px; padding: 28px 0 44px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between; }
+  footer a { color: var(--muted); }
+  .pair img.dark { display: none; }
+  @media (prefers-color-scheme: dark) { .pair img.light { display: none; } .pair img.dark { display: block; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="#"><img src="assets/icon.png" alt="">Bisca</a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#tech">Under the hood</a>
+      <a class="keep" href="https://bisca-sooty.vercel.app">Open the app</a>
+    </nav>
+  </header>
+
+  <section class="hero" style="padding-top:40px">
+    <h1>Call the year before it happens.</h1>
+    <p class="lead">Bisca is the yearly bet among friends, out of the group chat and into an app. Everyone picks the events they think will happen, results come in during the year, and the leaderboard does the arguing. No money involved.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://bisca-sooty.vercel.app">Open the app</a>
+      <a class="btn" href="#how">How it works</a>
+    </div>
+    <p class="sub">Web app, installable on your phone · Italian interface</p>
+
+    <div class="phones">
+      <figure>
+        <div class="phone pair">
+          <img class="light" src="assets/home-light.png" alt="Bisca home: phase of the Bisca and top of the leaderboard, light theme">
+          <img class="dark" src="assets/home-dark.png" alt="Bisca home, dark theme">
+        </div>
+        <figcaption>Where the Bisca stands</figcaption>
+      </figure>
+      <figure>
+        <div class="phone pair">
+          <img class="light" src="assets/events-light.png" alt="List of events with points and status, light theme">
+          <img class="dark" src="assets/events-dark.png" alt="List of events, dark theme">
+        </div>
+        <figcaption>Events and their points</figcaption>
+      </figure>
+      <figure>
+        <div class="phone pair">
+          <img class="light" src="assets/ranking-light.png" alt="Leaderboard with ties and trends, light theme">
+          <img class="dark" src="assets/ranking-dark.png" alt="Leaderboard, dark theme">
+        </div>
+        <figcaption>The leaderboard</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="features">
+    <h2>The bet, without the spreadsheet.</h2>
+    <p class="kicker">What used to live in a shared sheet and a hundred chat messages.</p>
+    <div class="grid">
+      <div class="card"><h3>Events worth 1 to 4 points</h3><p>The less likely, the more it pays. Organizers write the events; each player picks the ones they believe in.</p></div>
+      <div class="card"><h3>Picks that stay secret</h3><p>Nobody sees anyone else's choices until voting closes. The deadline is enforced by the server, not by trust.</p></div>
+      <div class="card"><h3>A fair leaderboard</h3><p>Live standings with trends. On equal points, whoever called more high-value events comes first.</p></div>
+      <div class="card"><h3>Many groups, every year</h3><p>One account for all your Bische: friends, colleagues, family. Each year is a new edition, and past ones stay in the archive.</p></div>
+      <div class="card"><h3>One link in the group chat</h3><p>The organizer shares a single invite link. People can also ask to join a Bisca they found, and the organizer approves.</p></div>
+      <div class="card"><h3>Sign in with a PIN</h3><p>A username and a 4-digit PIN. No email, no password to remember, and a recovery flow handled by an admin.</p></div>
+      <div class="card"><h3>Made for phones</h3><p>Designed for 360 px screens first, installable as an app, with light and dark themes.</p></div>
+      <div class="card"><h3>Open to look at</h3><p>Anyone signed in can browse every Bisca as a guest. Picks, usernames and management stay with its members.</p></div>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>A year in four phases.</h2>
+    <p class="kicker">Every Bisca moves through the same steps, and the app tells everyone where it stands.</p>
+    <div class="steps">
+      <div class="card"><h3>Preparation</h3><p>The organizer sets the dates, writes the events or imports them from a past Bisca, and invites the players.</p></div>
+      <div class="card"><h3>Voting</h3><p>Each player picks a fixed number of events before the deadline. Picks can be changed until it closes.</p></div>
+      <div class="card"><h3>Results</h3><p>During the year, events are marked as happened or not. Points and the leaderboard update immediately.</p></div>
+      <div class="card"><h3>Concluded</h3><p>The year ends, a winner is crowned, and the edition goes to the archive, ready for the next one.</p></div>
+    </div>
+  </section>
+
+  <section id="tech">
+    <h2>Under the hood</h2>
+    <p class="kicker">A single Nuxt app: pages, API and authentication deployed together.</p>
+    <ul class="stack">
+      <li>Nuxt 4</li><li>Vue 3</li><li>TypeScript</li><li>Vuetify</li><li>Tailwind CSS</li><li>Pinia</li>
+      <li>Better Auth</li><li>Drizzle ORM</li><li>PostgreSQL on Neon</li><li>Vercel</li><li>Playwright</li><li>PWA</li>
+    </ul>
+    <div class="grid" style="margin-top:18px">
+      <div class="card"><h3>Checks on the server</h3><p>The browser never touches the database. Every API call checks the session, the Bisca and the role before reading or writing.</p></div>
+      <div class="card"><h3>Tested end to end</h3><p>Hundreds of Playwright tests on phone and desktop viewports, against a mock backend and against a real test database.</p></div>
+      <div class="card"><h3>One design system</h3><p>Every color is a token with a light and a dark value, and a test checks contrast for both themes.</p></div>
+    </div>
+
+    <div style="height:28px"></div>
+    <h2 style="font-size:20px">The honest part</h2>
+    <ul class="honest">
+      <li><strong>The interface is in Italian only.</strong> Bisca was made for a group of Italian friends, and the vocabulary of the game is Italian too.</li>
+      <li><strong>No money, ever.</strong> Points are just points. The app has no payments and is not meant for gambling.</li>
+      <li><strong>Playing needs the organizer's yes.</strong> Anyone can create an account and look around, but you only play in a Bisca through its invite link or a request the organizer approves.</li>
+      <li><strong>The source code is not public</strong> for now.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <span>Bisca · made by <a href="https://github.com/sdiricco">Simone Di Ricco</a></span>
+    <span><a href="https://bisca-sooty.vercel.app">Open the app</a></span>
+  </footer>
+</div>
+</body>
+</html>
